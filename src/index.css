@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper-50 text-ink-900 dark:bg-ink-950 dark:text-paper-100 font-sans transition-colors duration-300;
+  }
+
+  ::selection {
+    @apply bg-amber/30 text-ink-900 dark:text-paper-50;
+  }
+
+  :focus-visible {
+    outline: 2px solid #4fd1c5;
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-paper-100 dark:bg-ink-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-500/50 dark:bg-ink-600 rounded-full;
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.25em] uppercase text-amber-dark dark:text-amber font-semibold;
+  }
+
+  .section-heading {
+    @apply font-mono text-3xl sm:text-4xl font-bold tracking-tight text-ink-900 dark:text-paper-50;
+  }
+
+  .card {
+    @apply bg-white dark:bg-ink-800 border border-ink-900/10 dark:border-paper-100/10 rounded-lg;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-md bg-ink-900 text-paper-50 dark:bg-amber dark:text-ink-950 font-mono text-sm font-semibold tracking-wide hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-md border border-ink-900/20 dark:border-paper-100/20 text-ink-900 dark:text-paper-100 font-mono text-sm font-semibold tracking-wide hover:border-teal hover:text-teal-dark dark:hover:text-teal hover:-translate-y-0.5 transition-all duration-200;
+  }
+
+  .tag-pill {
+    @apply px-2.5 py-1 rounded-full text-xs font-mono border border-ink-900/15 dark:border-paper-100/15 text-ink-500 dark:text-paper-200/80;
+  }
+
+  .reveal {
+    opacity: 0;
+  }
+  .reveal.is-visible {
+    animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .bg-dot-grid {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
