@@ -106,6 +106,16 @@ export default function Hero() {
           </div>
         </div>
 
+
+                    <div
+              className="spin-slow absolute -inset-2 rounded-full opacity-70"
+              style={{
+                background: "conic-gradient(from 0deg, #b5563a, #7a9188, transparent 40%, transparent 60%, #b5563a)",
+                WebkitMask: "radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px))",
+                mask: "radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px))",
+              }}
+            />
+
         {/* Avatar signature element — no card frame, just the photo/initials */}
         <div className="justify-self-center md:justify-self-end w-full max-w-xs [perspective:1200px]">
           <div
@@ -128,7 +138,7 @@ export default function Hero() {
             ) : (
               <div className="w-full h-full rounded-full bg-gradient-to-br from-ink-800 to-ink-950 flex items-center justify-center ring-4 ring-white/10 shadow-2xl shadow-ink-900/20 dark:shadow-black/50 relative overflow-hidden">
                 <div className="absolute inset-0 bg-grid-dark bg-grid opacity-40" />
-                <span className="relative font-mono text-6xl font-bold text-paper-100/90 [text-shadow:0_0_30px_rgba(232,168,84,0.35)]">
+                               <span className="relative font-mono text-6xl font-bold text-paper-100/90 [text-shadow:0_0_30px_rgba(181,86,58,0.35)]">
                   {profile.initials}
                 </span>
               </div>

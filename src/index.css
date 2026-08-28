@@ -16,7 +16,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #4fd1c5;
+    outline: 2px solid #7a9188;
     outline-offset: 3px;
   }
 
@@ -39,6 +39,44 @@
   100% {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes heroEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmerText {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(181, 86, 58, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 22px rgba(181, 86, 58, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(181, 86, 58, 0);
   }
 }
 
@@ -72,6 +110,48 @@
   }
   .reveal.is-visible {
     animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .hero-enter {
+    opacity: 0;
+    animation: heroEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .spin-slow {
+    animation: spinSlow 7s linear infinite;
+  }
+
+  .shimmer-text {
+    background: linear-gradient(90deg, currentColor 35%, #b5563a 50%, currentColor 65%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerText 3.2s linear infinite;
+  }
+
+  .pulse-ring {
+    animation: pulseRing 2.6s ease-out infinite;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after,
+  .btn-secondary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.35), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .btn-primary:hover::after,
+  .btn-secondary:hover::after {
+    opacity: 1;
   }
 
   .bg-dot-grid {
